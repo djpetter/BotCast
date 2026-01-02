@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-200;
+  }
+  
+  body {
+    @apply bg-surface-50 text-surface-900 antialiased;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-surface-400;
+  }
+}
+
+@layer components {
+  /* Focus styles - WCAG compliant */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  /* Magnetic-style card surfaces */
+  .card {
+    @apply bg-white rounded-xl shadow-soft border border-surface-100;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-soft-lg hover:border-surface-200;
+  }
+
+  /* Button styles following Magnetic principles */
+  .btn {
+    @apply px-4 py-2.5 rounded-lg font-medium transition-all duration-200 focus-ring disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 active:bg-primary-800 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-surface-700 border border-surface-200 hover:bg-surface-50 hover:border-surface-300;
+  }
+
+  .btn-ghost {
+    @apply text-surface-600 hover:bg-surface-100 hover:text-surface-900;
+  }
+
+  /* Input styles with generous spacing */
+  .input {
+    @apply w-full px-4 py-3 bg-white border border-surface-200 rounded-lg focus-ring transition-colors placeholder:text-surface-400;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:ring-red-500;
+  }
+
+  /* Label styles with clear hierarchy */
+  .label {
+    @apply block text-sm font-medium text-surface-700 mb-2;
+  }
+
+  .helper-text {
+    @apply text-sm text-surface-500 mt-1.5;
+  }
+
+  .error-text {
+    @apply text-sm text-red-600 mt-1.5;
+  }
+}
+
+/* Smooth animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #f5f5f5 4%, #e5e5e5 25%, #f5f5f5 36%);
+  background-size: 1000px 100%;
+}
+
+/* Adaptive Cards styling */
+.adaptive-card-container .ac-textBlock {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  color: #262626;
+}
+
+.adaptive-card-container .ac-textBlock a {
+  color: #4f46e5;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.adaptive-card-container .ac-textBlock a:hover {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+.adaptive-card-container .ac-container {
+  padding: 0;
+}
+
+.adaptive-card-container .ac-pushButton {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.adaptive-card-container .ac-pushButton:hover {
+  background-color: #4338ca;
+}
+
+/* Ensure smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible for better keyboard navigation */
+*:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
