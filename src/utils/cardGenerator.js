@@ -1,5 +1,5 @@
 /**
- * Generate Adaptive Card JSON in Cisco dCloud style
+ * Generate Adaptive Card JSON in Cisco dCloud style.
  */
 
 // Helper function to process markdown and convert literal \n to actual line breaks

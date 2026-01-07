@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Search, Users, Lock, CheckCircle, ArrowRight, ArrowLeft, Info } from 'lucide-react';
 
 export default function SpaceSelector() {
-  const { spaces, selectedSpace, setSelectedSpace, setCurrentStep, loading, cardData } = useApp();
+  const { spaces, selectedSpace, setSelectedSpace, setCurrentStep, loading, cardData, botConnected } = useApp();
   const hasCardData = cardData.headline || cardData.introduction || 
                        cardData.solutionDemos.some(d => d.name) || 
                        cardData.essentialDemos.some(d => d.name);
@@ -42,8 +42,25 @@ export default function SpaceSelector() {
       </div>
 
       <div className="grid grid-cols-1 gap-6">
+        {/* Not Connected Warning */}
+        {!botConnected && (
+          <div className="card p-4 bg-yellow-50 border-yellow-200 animate-slide-up">
+            <div className="flex items-start space-x-3">
+              <Info className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" />
+              <div className="text-sm">
+                <p className="font-medium text-yellow-900 mb-1">
+                  Bot not connected
+                </p>
+                <p className="text-yellow-700">
+                  You can still design your card! Connect a bot when you're ready to post.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Card Data Preserved Notice */}
-        {hasCardData && (
+        {hasCardData && botConnected && (
           <div className="card p-4 bg-blue-50 border-blue-200 animate-slide-up">
             <div className="flex items-start space-x-3">
               <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
@@ -82,7 +99,31 @@ export default function SpaceSelector() {
 
         {/* Spaces List */}
         <div className="card p-6">
-          {loading ? (
+          {!botConnected ? (
+            <div className="text-center py-12">
+              <Users className="w-12 h-12 text-surface-300 mx-auto mb-3" />
+              <h3 className="text-lg font-medium text-surface-900 mb-2">
+                Connect your bot first
+              </h3>
+              <p className="text-surface-600 mb-4">
+                Go to Bot Setup to connect, or skip to Card Builder to design your card.
+              </p>
+              <div className="flex justify-center space-x-3">
+                <button
+                  onClick={() => setCurrentStep(0)}
+                  className="btn btn-primary"
+                >
+                  Go to Bot Setup
+                </button>
+                <button
+                  onClick={() => setCurrentStep(2)}
+                  className="btn btn-secondary"
+                >
+                  Skip to Card Builder
+                </button>
+              </div>
+            </div>
+          ) : loading ? (
             <div className="space-y-3">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="animate-shimmer h-20 rounded-lg" />

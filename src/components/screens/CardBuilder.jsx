@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ArrowLeft, ArrowRight, Code, FileText, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code, FileText, Plus, X, ExternalLink } from 'lucide-react';
 import FormMode from '../builder/FormMode';
 import JsonMode from '../builder/JsonMode';
 import LivePreview from '../builder/LivePreview';
@@ -21,12 +21,26 @@ export default function CardBuilder() {
     <div className="max-w-7xl mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h2 className="text-3xl font-semibold text-surface-900 mb-3">
-          Build Your Adaptive Card
-        </h2>
-        <p className="text-surface-600 text-lg">
-          Use the guided form or edit JSON directly
-        </p>
+        <div className="flex items-start justify-between">
+          <div>
+            <h2 className="text-3xl font-semibold text-surface-900 mb-3">
+              Build Your Adaptive Card
+            </h2>
+            <p className="text-surface-600 text-lg">
+              Use the guided form or edit JSON directly
+            </p>
+          </div>
+          <a
+            href="https://developer.webex.com/buttons-and-cards-designer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary text-sm flex items-center space-x-2 whitespace-nowrap"
+            title="Open official Webex Adaptive Card Designer in new window"
+          >
+            <ExternalLink className="w-4 h-4" />
+            <span>Webex Card Designer (External)</span>
+          </a>
+        </div>
       </div>
 
       {/* Mode Tabs */}

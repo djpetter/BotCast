@@ -5,7 +5,7 @@ import LivePreview from '../builder/LivePreview';
 import { generateAdaptiveCard } from '../../utils/cardGenerator';
 
 export default function PreviewPost() {
-  const { selectedSpace, loading, postCard, deleteMessage, setCurrentStep, cardData } = useApp();
+  const { selectedSpace, loading, postCard, deleteMessage, setCurrentStep, cardData, botConnected } = useApp();
   const [postStatus, setPostStatus] = useState(null); // null | 'success' | 'error' | 'deleted'
   const [postError, setPostError] = useState('');
   const [postedMessageId, setPostedMessageId] = useState(null);
@@ -70,6 +70,51 @@ export default function PreviewPost() {
       </div>
 
       <div className="space-y-6">
+        {/* Prerequisites Warning */}
+        {(!botConnected || !selectedSpace) && (
+          <div className="card p-6 bg-yellow-50 border-yellow-200">
+            <div className="flex items-start space-x-3">
+              <AlertCircle className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-0.5" />
+              <div className="flex-1">
+                <h4 className="font-semibold text-yellow-900 mb-2">
+                  Ready to post? Complete these steps first:
+                </h4>
+                <ul className="space-y-2 text-sm text-yellow-700">
+                  {!botConnected && (
+                    <li className="flex items-center space-x-2">
+                      <span>❌</span>
+                      <span>Connect your bot</span>
+                      <button
+                        onClick={() => setCurrentStep(0)}
+                        className="ml-2 text-yellow-900 underline hover:no-underline"
+                      >
+                        Go to Bot Setup
+                      </button>
+                    </li>
+                  )}
+                  {!selectedSpace && (
+                    <li className="flex items-center space-x-2">
+                      <span>❌</span>
+                      <span>Select a space</span>
+                      {botConnected && (
+                        <button
+                          onClick={() => setCurrentStep(1)}
+                          className="ml-2 text-yellow-900 underline hover:no-underline"
+                        >
+                          Go to Space Selection
+                        </button>
+                      )}
+                    </li>
+                  )}
+                </ul>
+                <p className="text-sm text-yellow-700 mt-3">
+                  You can still design and preview your card without posting!
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Selected Space Info */}
         {selectedSpace && (
           <div className="card p-6">
@@ -201,8 +246,9 @@ export default function PreviewPost() {
             
             <button
               onClick={handlePost}
-              disabled={loading || postStatus === 'success'}
+              disabled={loading || postStatus === 'success' || !botConnected || !selectedSpace}
               className="btn btn-primary flex items-center space-x-2"
+              title={!botConnected || !selectedSpace ? 'Complete bot setup and space selection first' : ''}
             >
               {loading ? (
                 <>
